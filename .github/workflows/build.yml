@@ -1,0 +1,25 @@
+name: Build Wind3D Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v5
+
+      - name: Configurer CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compiler en Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Exporter wind3d.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: wind3d-windows
+          path: build/Release/wind3d.exe
